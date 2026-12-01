@@ -1,0 +1,3 @@
+PubSubClient
+MFRC522
+DHT sensor library for ESPx

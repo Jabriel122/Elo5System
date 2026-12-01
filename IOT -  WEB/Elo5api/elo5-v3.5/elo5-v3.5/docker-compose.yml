@@ -1,0 +1,29 @@
+services:
+  elo5:
+    build: .
+    container_name: elo5-system
+    restart: unless-stopped
+    ports:
+      # Com Apache/Nginx na frente (recomendado): só a própria VM enxerga a porta.
+      - "127.0.0.1:3000:3000"
+      # Sem proxy, para abrir direto em http://IP-DA-VM: troque a linha acima por  - "80:3000"
+    environment:
+      PORT: 3000
+      BROKER_URL: mqtt://broker.emqx.io:1883
+      TOPIC_BASE: rack_monitor_ABCD1234
+      # Câmera do celular (app IP Webcam). Vem do .env; vazio = só a webcam do computador.
+      IPWEBCAM_URL: ${IPWEBCAM_URL:-}
+      # E-mail de confirmação de cadastro. Os valores vêm do arquivo .env (copie o .env.example).
+      # Sem SMTP_HOST e BASE_URL o envio fica desligado.
+      BASE_URL: ${BASE_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - elo5-data:/app/data     # usuários cadastrados (db.json) sobrevivem a rebuild e reinício
+
+volumes:
+  elo5-data:

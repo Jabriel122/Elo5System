@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "author": "GB",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -67.2,
+      "left": 187.24,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -36.9,
+      "left": -61.7,
+      "attrs": {
+        "distance": "5"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -351.2,
+      "left": 664.62,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": -34,
+      "left": 396.7,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 96,
+      "left": 480,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -249.6,
+      "left": 585.6,
+      "attrs": {
+        "text": "*Em Cima da Porta\nDetectaria se tem alguém dentro da sala\n"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -144,
+      "left": -211.2,
+      "attrs": {
+        "text": "*Dentro do Hack\nQuando a Porta abre ela detecta, o Slide Switch é para simular um Sensor MC-38, as funções seriam parecidas.\nA Distancia é para ver se ter uma pessoa mexendo no Hack"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 48,
+      "left": 460,
+      "attrs": {
+        "text": "*Sensor de clima da sala (DHT22)\nClique nele para mudar temperatura e umidade"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": 230,
+      "left": 640,
+      "attrs": {
+        "uid": "01:02:03:04"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": 250,
+      "left": 60,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": 250,
+      "left": 120,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rG",
+      "top": 180,
+      "left": 30,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rR",
+      "top": 180,
+      "left": 90,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": 215,
+      "left": 640,
+      "attrs": {
+        "text": "*NFC da porta do RACK (RC522)\nSegunda verificação. Clique nele para escolher o cartão (Tap)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": 330,
+      "left": 20,
+      "attrs": {
+        "text": "Verde = cartão com permissão (destranca)\nVermelho = sem permissão\nA porta tranca de novo quando o Slide Switch volta a 'fechada'"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "ultrasonic1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ultrasonic1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:5",
+      "ultrasonic1:TRIG",
+      "green",
+      [
+        "h57.6",
+        "v172.8",
+        "h-326"
+      ]
+    ],
+    [
+      "esp:18",
+      "ultrasonic1:ECHO",
+      "blue",
+      [
+        "h28.8",
+        "v163.2",
+        "h-287.2"
+      ]
+    ],
+    [
+      "esp:GND.3",
+      "sw1:2",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "esp:4",
+      "sw1:3",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pir1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir1:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pir1:OUT",
+      "esp:19",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:SDA",
+      "esp:21",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:3.3V",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:GND",
+      "esp:GND.3",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:SCK",
+      "esp:14",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:MISO",
+      "esp:25",
+      "purple",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:MOSI",
+      "esp:13",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:SDA",
+      "esp:33",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rfid1:RST",
+      "esp:32",
+      "gray",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:26",
+      "rG:1",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rG:2",
+      "ledG:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledG:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:27",
+      "rR:1",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "rR:2",
+      "ledR:A",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ledR:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
